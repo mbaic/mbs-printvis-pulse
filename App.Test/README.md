@@ -10,7 +10,7 @@ KPI formulas, period boundaries, currency rules, `N/A` and `Unavailable` guards,
 
 - **Pure calculator testing:** tests feed normalized rows from `MBS PV Test Fixtures` (`50100`) directly into the production calculators (`50020..50022`). Fixed dates keep every test deterministic.
 - **Reader seam testing:** `MBS PV Test Reader Stub` (`50106`) is a manual-bind event subscriber that stands in for a PrintVis binding. It drives the reader runner and the drill-down without PrintVis installed.
-- **Execution environment:** unit tests run in a local container (see `.AL-Go/localDevEnv.ps1`). The SaaS sandbox is for acceptance checks only.
+- **Execution environment:** unit tests run in the AL-Go container pipeline. The SaaS sandbox is for acceptance checks only.
 - **Access:** tests call internal calculator and buffer objects through `internalsVisibleTo`.
 
 ### Test codeunits
@@ -27,12 +27,12 @@ KPI formulas, period boundaries, currency rules, `N/A` and `Unavailable` guards,
 
 ## Running tests
 
-1. Publish `App` and `App.Test` and execute codeunits `50101..50105`.
+1. Run the AL-Go CI container pipeline to publish `App` and `App.Test` and execute codeunits `50101..50105`.
 2. For manual sandbox checks, confirm AL Test Toolkit availability first.
 
 ## Notes
 
 - **Object ID range:** `50100..50199`
 - **Dependencies:** MBS PrintVis Pulse, Microsoft `Library Assert` and `Any`.
-- **Test folder:** registered under `testFolders` in `.AL-Go/settings.json`.
+- **CI:** registered under `testFolders` in `.AL-Go/settings.json`.
 - **License:** [MIT](../LICENSE)
