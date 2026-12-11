@@ -135,4 +135,4 @@ This is general information, not a compliance statement. For tenant decisions, p
 | [`App.Test`](App.Test/README.md) | Unit tests against the real calculators | `50100..50199` |
 | [`App.Dataset`](App.Dataset/README.md) | Sandbox demo data with a log and one-run cleanup | `50200..50299` |
 
-`.AL-Go/` and `.github/` hold the AL-Go settings and workflows. `docs/images/` holds the screenshots. CI/CD builds all three apps and runs the tests. License: [MIT](LICENSE).
+`.AL-Go/` holds the AL-Go local dev environment settings and scripts. `docs/images/` holds the screenshots. There are no GitHub Actions workflows. License: [MIT](LICENSE).
